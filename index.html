@@ -249,7 +249,7 @@
       .brand .mark em { font-style: normal; color: var(--accent-bright); }
       .brand .sub { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; opacity: 0.75; }
       nav.menu { display: flex; gap: 22px; }
-      nav.menu a { color: inherit; opacity: 0.85; text-decoration: none; font-size: 15.5px; font-weight: 700; position: relative; padding: 4px 0; }
+      nav.menu a { color: inherit; opacity: 0.85; text-decoration: none; font-size: 15.5px; font-weight: 700; position: relative; padding: 4px 0; white-space: nowrap; }
       nav.menu a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent-bright); transition: width 0.25s ease; }
       nav.menu a:hover { opacity: 1; }
       nav.menu a:hover::after { width: 100%; }
@@ -266,6 +266,7 @@
       .btn.small { padding: 9px 20px; font-size: 14.5px; }
       .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
       .btn.ghost:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
+      @media (max-width: 1320px) { nav.menu { gap: 14px; } nav.menu a { font-size: 14px; } .nav { gap: 16px; } .brand .sub { display: none; } }
       @media (max-width: 900px) { nav.menu { display: none; } }
       @media (max-width: 480px) { .brand .sub { display: none; } }
 
@@ -402,6 +403,13 @@
       .rednote-box h3 { margin: 0 0 10px; font-size: 22px; font-weight: 800; line-height: 1.35; }
       .rednote-box h3 .rn { color: var(--accent-bright); }
       .rednote-box p { margin: 0; color: #bfd9de; font-size: 15.5px; }
+      .rednote-box .rn-more {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+        background: #fff; color: #006377; font-weight: 800; font-size: 15.5px;
+        padding: 12px 22px; border-radius: 999px; text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .rednote-box .rn-more:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }
       @media (max-width: 980px) {
         .services-layout { grid-template-columns: 1fr; }
         .svc-side { position: static; max-width: 520px; }
@@ -784,6 +792,99 @@
       footer.site .giant em { font-style: normal; -webkit-text-stroke: 2px var(--accent-bright); }
       @media (max-width: 860px) { footer.site .cols { grid-template-columns: 1fr; } }
 
+      /* ---------- 샤오홍슈(Rednote) 전용 페이지 ---------- */
+      .rn-hero { position: relative; overflow: hidden; background: var(--bg-band); color: #fff; }
+      .rn-hero .photo { position: absolute; inset: 0; }
+      .rn-hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; opacity: 0.5; }
+      .rn-hero .scrim { position: absolute; inset: 0; background: linear-gradient(92deg, rgba(3,32,40,0.94) 12%, rgba(3,32,40,0.72) 52%, rgba(3,32,40,0.3) 85%), linear-gradient(to top, rgba(3,32,40,0.92), rgba(3,32,40,0) 45%); }
+      .rn-hero .inner { position: relative; padding-top: 168px; padding-bottom: 64px; }
+      .rn-back { display: inline-flex; align-items: center; gap: 7px; color: #cdeef5; font-weight: 700; font-size: 15px; text-decoration: none; margin-bottom: 30px; }
+      .rn-back:hover { color: #fff; }
+      .rn-hero h1 { font-family: "Black Han Sans", "Pretendard Variable", sans-serif; font-weight: 400; font-size: clamp(40px, 7.4vw, 88px); line-height: 1.12; margin: 0 0 24px; text-wrap: balance; }
+      html[lang="en"] .rn-hero h1 { font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: clamp(36px, 6.4vw, 76px); }
+      .rn-hero h1 .hl { color: var(--accent-bright); }
+      .rn-hero .lead { font-size: clamp(16.5px, 2vw, 19.5px); color: #e2f2f5; max-width: 660px; margin: 0 0 34px; }
+      .rn-hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .rn-hero .btn.ghost { color: #fff; border-color: rgba(255,255,255,0.65); }
+      .rn-hero .btn.ghost:hover { background: #fff; color: #062a33; }
+      .rn-stats { position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid rgba(255,255,255,0.28); }
+      .rn-stats .stat { padding: 24px 26px 6px 0; }
+      .rn-stats .stat + .stat { border-left: 1.5px solid rgba(255,255,255,0.28); padding-left: 26px; }
+      .rn-stats .num { font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.05; letter-spacing: -0.03em; }
+      .rn-stats .num em { font-style: normal; color: var(--accent-bright); font-size: 0.55em; }
+      .rn-stats .cap { margin-top: 9px; font-size: 14px; font-weight: 600; color: #bfe0e7; line-height: 1.5; }
+      .rn-stats-note { position: relative; margin: 18px 0 0; font-size: 13px; font-weight: 600; color: #9fc3cb; }
+      @media (max-width: 760px) {
+        .rn-hero .inner { padding-top: 128px; }
+        .rn-hero .cta-row { flex-direction: column; align-items: stretch; }
+        .rn-stats { grid-template-columns: 1fr 1fr; }
+        .rn-stats .stat { padding: 18px 14px 4px 0; }
+        .rn-stats .stat + .stat { padding-left: 14px; }
+        .rn-stats .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+        .rn-stats .stat:nth-child(n+3) { border-top: 1.5px solid rgba(255,255,255,0.28); }
+        .rn-stats .cap { font-size: 12.5px; }
+      }
+      .rn-prose { max-width: 780px; }
+      .rn-prose p { color: var(--ink-soft); font-size: 18px; line-height: 1.85; margin: 0 0 20px; }
+      .rn-prose p strong { color: var(--ink); }
+      .rn-prose p:last-child { margin-bottom: 0; }
+      .rn-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+      .rn-card { background: var(--bg-raised); border: 1.5px solid var(--line); border-radius: 22px; padding: 32px 28px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+      .rn-card:hover { border-color: var(--ink); box-shadow: 6px 6px 0 var(--accent-soft); }
+      .rn-card .num { font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800; font-size: clamp(38px, 4vw, 54px); line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+      .rn-card .num em { font-style: normal; font-size: 0.45em; color: var(--ink); }
+      .rn-card h3 { margin: 16px 0 8px; font-size: 19px; font-weight: 800; }
+      .rn-card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+      .rn-card .src { margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--ink-faint); }
+      @media (max-width: 900px) { .rn-cards { grid-template-columns: 1fr; } }
+      .rn-facts { border-top: 2px solid var(--ink); margin-top: 8px; }
+      .rn-fact { display: grid; grid-template-columns: 300px 1fr; gap: 8px 48px; padding: 28px 4px; border-bottom: 1.5px solid var(--line); align-items: baseline; }
+      .rn-fact .big { font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; color: var(--accent); }
+      .rn-fact .big em { font-style: normal; font-size: 0.45em; color: var(--ink); }
+      .rn-fact h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+      .rn-fact p { margin: 0; color: var(--ink-soft); font-size: 16.5px; }
+      .rn-fact .src { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink-faint); }
+      @media (max-width: 720px) { .rn-fact { grid-template-columns: 1fr; gap: 10px; } }
+      .rn-story { background: var(--bg-band); color: #eef7f9; }
+      .rn-story .sec-head .no { color: var(--accent-bright); }
+      .rn-story .sec-head .no::before { background: var(--accent-bright); }
+      .rn-story .rn-prose p { color: #bfd9de; }
+      .rn-story .rn-prose p strong { color: #fff; }
+      .rn-quote { margin: 44px 0 0; padding: 36px 40px; border: 1.5px solid rgba(238,247,249,0.3); border-radius: 22px; background: rgba(255,255,255,0.03); }
+      .rn-quote p { margin: 0 0 14px; font-size: clamp(20px, 2.6vw, 27px); font-weight: 800; line-height: 1.5; color: #fff; }
+      .rn-quote cite { font-style: normal; font-size: 14.5px; font-weight: 600; color: #9fc3cb; }
+      .rn-quote cite a { color: var(--accent-bright); }
+      @media (max-width: 640px) { .rn-quote { padding: 28px 24px; } }
+      .rn-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: rnstep; }
+      .rn-flow li { background: var(--bg-raised); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 26px 22px 30px; }
+      .rn-flow li::before { counter-increment: rnstep; content: "0" counter(rnstep); display: block; font-family: "Sora", sans-serif; font-weight: 800; font-size: 36px; line-height: 1; color: transparent; -webkit-text-stroke: 1.8px var(--accent); margin-bottom: 16px; }
+      .rn-flow h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+      .rn-flow p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+      @media (max-width: 1020px) { .rn-flow { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 640px) { .rn-flow { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 420px) { .rn-flow { grid-template-columns: 1fr; } }
+      .rn-check { margin-top: 40px; background: var(--accent-soft); border-radius: var(--radius); padding: 30px 34px; }
+      .rn-check h3 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+      .rn-check ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 16px; }
+      .rn-check li { margin: 6px 0; }
+      .rn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 900px) { .rn-two { grid-template-columns: 1fr; } }
+      .rn-sources { border-top: 1.5px solid var(--line); padding-top: 34px; }
+      .rn-sources h3 { margin: 0 0 16px; font-size: 18px; font-weight: 800; }
+      .rn-sources ul { margin: 0; padding-left: 20px; color: var(--ink-faint); font-size: 14.5px; line-height: 1.7; }
+      .rn-sources li { margin: 5px 0; }
+      .rn-sources a { color: var(--ink-soft); font-weight: 700; }
+      .rn-cta { background: var(--bg-band); color: #fff; }
+      .rn-cta .inner { padding-top: 96px; padding-bottom: 96px; }
+      .rn-cta h2 { font-family: "Black Han Sans", "Pretendard Variable", sans-serif; font-weight: 400; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.14; margin: 0 0 20px; text-wrap: balance; }
+      html[lang="en"] .rn-cta h2 { font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+      .rn-cta h2 .hl { color: var(--accent-bright); }
+      .rn-cta p { color: #d7ecef; font-size: 18px; max-width: 620px; margin: 0 0 32px; }
+      .rn-cta .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .rn-cta .btn.ghost { color: #fff; border-color: rgba(255,255,255,0.65); }
+      .rn-cta .btn.ghost:hover { background: #fff; color: #062a33; }
+      @media (max-width: 640px) { .rn-cta .inner { padding-top: 72px; padding-bottom: 72px; } .rn-cta .cta-row { flex-direction: column; align-items: stretch; } }
+
       /* ---------- 404 ---------- */
       .notfound { padding: 170px 0 140px; text-align: center; }
       .notfound .code { font-family: "Sora", sans-serif; font-size: clamp(80px, 14vw, 140px); font-weight: 800; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 3px var(--accent); margin: 0; line-height: 1; }
@@ -857,6 +958,7 @@
         </a>
         <nav class="menu" aria-label="주요 메뉴">
           <a href="#services">인플루언서 마케팅</a>
+          <a href="#xiaohongshu">샤오홍슈가 무엇인가요?</a>
           <a href="#process">진행 방식</a>
           <a href="#results">성과 사례</a>
           <a href="#pricing">요금제</a>
@@ -1031,6 +1133,7 @@
               <div class="rednote-box">
                 <h3><span class="rn">샤오홍슈(Rednote)</span> 마케팅으로<br />중국인 손님까지 닿습니다</h3>
                 <p>남가주의 중국인 고객층은 샤오홍슈에서 맛집을 찾습니다. Storus는 샤오홍슈 인플루언서 협업까지 운영해, 한인 손님을 넘어 중국인 손님에게도 매장을 알릴 수 있습니다.</p>
+                <a class="rn-more" href="#xiaohongshu">샤오홍슈가 무엇인가요? <span aria-hidden="true">→</span></a>
               </div>
             </aside>
           </div>
@@ -1570,6 +1673,288 @@
       </section>
     </main>
 
+    <!-- 샤오홍슈(Rednote) 전용 페이지: #xiaohongshu 주소로 들어오면 스크립트가 표시 -->
+    <main id="page-rednote" hidden>
+      <section class="rn-hero">
+        <div class="photo" aria-hidden="true">
+          <img src="/assets/img/e41186e4ae7f7ade.jpg" alt="" fetchpriority="high" loading="lazy" decoding="async" />
+        </div>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="wrap inner">
+          <a class="rn-back" href="#services"><span aria-hidden="true">←</span> 서비스 안내로 돌아가기</a>
+          <h1>중국 손님은 오기 전에<br /><span class="hl">샤오홍슈(Rednote)에서</span><br />먼저 봅니다</h1>
+          <p class="lead">샤오홍슈(Rednote)는 중국어권 손님이 맛집과 여행지를 검색해 저장하고, 그대로 찾아가는 라이프스타일 플랫폼입니다. LA·OC 식당이 중국어권 손님에게 발견되는 방법을, 최신 수치와 Storus의 실제 경험으로 정리했습니다.</p>
+          <div class="cta-row">
+            <a class="btn big" href="#contact" data-track="contact_click" data-track-where="rednote-hero">무료 상담 문의하기</a>
+            <a class="btn big ghost" href="#pricing">요금제 보기</a>
+          </div>
+          <div class="rn-stats">
+            <div class="stat">
+              <div class="num">4억<em>명 이상</em></div>
+              <div class="cap">월간 활성 사용자 (2026년 5월 회사 발표)</div>
+            </div>
+            <div class="stat">
+              <div class="num">8억<em>회 이상</em></div>
+              <div class="cap">하루 검색 수 (2026년 5월 회사 발표)</div>
+            </div>
+            <div class="stat">
+              <div class="num">약 63만<em>명</em></div>
+              <div class="cap">LA 메트로 중국계 인구 (Pew Research Center)</div>
+            </div>
+            <div class="stat">
+              <div class="num">38<em>%</em></div>
+              <div class="cap">2025년 미국을 찾은 중국인 방문객 중 캘리포니아를 방문한 비율 (Visit California)</div>
+            </div>
+          </div>
+          <p class="rn-stats-note">샤오홍슈는 비상장사라 플랫폼 수치는 회사 발표 기준입니다. 출처는 페이지 아래에 모았습니다.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">01 · WHAT IS REDNOTE</p>
+            <h2>샤오홍슈(Rednote)가<br /><span class="hl">무엇인가요?</span></h2>
+          </div>
+          <div class="rn-prose reveal">
+            <p>샤오홍슈(Rednote)는 <strong>2013년 상하이에서 시작한 중국 최대 라이프스타일 플랫폼</strong>입니다. 이용자는 사진과 영상으로 만든 짧은 후기인 ‘노트’로 맛집, 여행, 쇼핑 경험을 나누고, 다른 이용자는 그 노트를 <strong>검색해서 저장한 뒤 실제로 방문</strong>합니다.</p>
+            <p>그래서 샤오홍슈는 단순한 SNS가 아니라 검색 채널에 가깝습니다. 회사는 2025년 칸 라이언즈 발표에서 이용자들이 샤오홍슈를 <strong>‘생활 백과사전’, ‘젊은 사람들의 검색엔진’</strong>이라고 부른다고 소개했습니다. 팔로워가 적은 일반 이용자에게도 전체 트래픽의 절반 이상을 배분한다고 밝혀, 유명 계정이 아니어도 실제 방문 후기가 검색에 걸릴 수 있는 구조입니다.</p>
+            <p>영어 이름 <strong>Rednote</strong>는 2025년 1월에 널리 알려졌습니다. TikTok 금지 시한을 앞두고 미국 이용자들이 몰리면서 미국 애플 앱스토어 1위에 올랐고, 이틀 만에 70만 명 이상이 새로 가입했습니다(Reuters 보도 인용).</p>
+          </div>
+          <div class="rn-cards">
+            <article class="rn-card reveal">
+              <div class="num">4억<em>명+</em></div>
+              <h3>월간 활성 사용자</h3>
+              <p>2025년 8월 회사 발표 기준 3억 5천만 명에서, 2026년 5월 발표에서는 4억 명 이상으로 늘었습니다.</p>
+              <p class="src">출처: 회사 발표 (2026년 5월), Reuters 보도 (2026-06-16)</p>
+            </article>
+            <article class="rn-card reveal d1">
+              <div class="num">8억<em>회+</em></div>
+              <h3>하루 검색 수</h3>
+              <p>피드를 넘겨보는 것만큼, 궁금한 것을 직접 검색해 후기를 비교하는 이용이 많다는 뜻입니다.</p>
+              <p class="src">출처: 회사 발표 (2026년 5월)</p>
+            </article>
+            <article class="rn-card reveal d2">
+              <div class="num">67<em>%+</em></div>
+              <h3>여성 이용자 비율</h3>
+              <p>30세 미만 이용자도 65% 이상입니다. 외식과 여행 정보를 먼저 찾아 저장하는 젊은 층이 중심입니다.</p>
+              <p class="src">출처: 샤오홍슈 Lingxi 데이터 (2025년 12월, Dentsu China 보고서 인용)</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">02 · WHY LOS ANGELES</p>
+            <h2>왜 LA 식당에<br /><span class="hl">샤오홍슈</span>인가요?</h2>
+            <p>중국어권 손님은 이미 남가주에 많이 살고, 계속 찾아옵니다. 문제는 그 손님이 매장을 찾는 곳이 Yelp나 구글이 아니라 샤오홍슈라는 점입니다.</p>
+          </div>
+          <div class="rn-facts">
+            <div class="rn-fact reveal">
+              <div class="big">약 63만<em>명</em></div>
+              <div>
+                <h3>LA 메트로 중국계 인구</h3>
+                <p>뉴욕에 이어 미국에서 두 번째로 큰 규모입니다. 샌개브리얼밸리(SGV)에만 260,278명의 중국계 주민이 살고 있어, 그 지역에서는 중국어 후기가 곧 동네 입소문입니다.</p>
+                <p class="src">출처: Pew Research Center (2021–23 ACS 분석), Community of Contrasts 보고서</p>
+              </div>
+            </div>
+            <div class="rn-fact reveal">
+              <div class="big">265,919<em>명</em></div>
+              <div>
+                <h3>미국 내 중국인 유학생</h3>
+                <p>2024/25 학년도 기준 인도에 이어 두 번째로 많은 유학생 그룹입니다. 새 동네에서 맛집을 찾을 때 가장 먼저 여는 앱이 샤오홍슈인 층입니다.</p>
+                <p class="src">출처: IIE Open Doors 2025 (2025-11-17)</p>
+              </div>
+            </div>
+            <div class="rn-fact reveal">
+              <div class="big">38<em>%</em></div>
+              <div>
+                <h3>중국인 방미객의 캘리포니아 방문 비율</h3>
+                <p>Visit California는 중국인 여행 계획이 모바일 중심이며, RED(샤오홍슈) 같은 소셜 플랫폼의 영향이 커지고 있다고 밝힙니다. 여행 전 저장해 둔 후기가 실제 방문으로 이어지는 구조입니다.</p>
+                <p class="src">출처: Visit California, Market Spotlight: China (2025)</p>
+              </div>
+            </div>
+          </div>
+          <div class="rn-prose reveal" style="margin-top: 44px;">
+            <p>영어·한국어 채널만 운영하면 이 손님들에게는 매장이 보이지 않습니다. <strong>중국어 후기가 없으면 후보에도 오르지 못하고</strong>, 후기가 쌓인 매장만 검색 결과에서 비교 대상이 됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block rn-story">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">03 · OUR STORY</p>
+            <h2>Storus가 샤오홍슈를<br />시작하게 된 이야기</h2>
+          </div>
+          <div class="rn-prose reveal">
+            <p>시작은 한 고객사 사장님의 부탁이었습니다. <strong>1년 넘게 중국 손님들이 올 때마다 직원에게 보여주는 사진</strong>이 있는데, 그 사진이 어디서 온 것인지 찾아달라는 것이었습니다. 중국계 이민자 커뮤니티 사이트를 며칠 뒤졌지만 찾지 못했고, 결국 그 사진은 샤오홍슈에 올라온 매장 방문 후기였습니다.</p>
+            <p>그 게시물은 좋아요 약 470개, 저장 821개, 댓글 99개 정도였는데, <strong>1년 내내 손님을 불러오고 있었습니다.</strong> 샤오홍슈는 조회수가 작성자에게만 보여 좋아요로 가늠할 수밖에 없는데, Storus 운영 경험상 조회 1만 회당 좋아요 약 100개 정도로 추정합니다. 저장 수가 좋아요보다 많았다는 점이 핵심입니다. ‘나중에 가야지’ 하고 저장해 둔 사람들이 실제로 찾아온 것입니다.</p>
+            <p>이후 그 크리에이터와 새 게시물 협업을 진행하고, 다른 고객사에도 샤오홍슈 크리에이터 협업을 시작하자 입소문이 났습니다. <strong>점심부터 테이블이 차고 대기 손님이 생기는</strong> 변화를 직접 확인한 뒤, 샤오홍슈는 Storus의 핵심 채널이 됐습니다.</p>
+            <p>이유는 두 가지로 봅니다. 첫째, 과장 없는 실사용 후기 문화라 신뢰도가 높습니다. 둘째, 인스타그램이 지역과 무관하게 노출되는 것과 달리 샤오홍슈는 게시물 위치를 기반으로 하고, 이용자가 <strong>‘지역 + 키워드’로 맛집을 검색</strong>합니다. 식당·카페처럼 위치가 중요한 업종에 맞는 채널입니다.</p>
+          </div>
+          <figure class="rn-quote reveal">
+            <p>“맛은 자신 있는데 손님이 안 온다”는 건 대부분 맛의 문제가 아니라, 아직 아는 사람이 없어서입니다.</p>
+            <cite>Storus Marketing 칼럼과 Threads 글에서 — <a href="https://knewsla.com/realestate/2024122210011/" target="_blank" rel="noopener">LA케이뉴스 칼럼 (2024-12-22)</a> · <a href="https://www.threads.com/@storusmarketing/post/DOpcJv0EWM7" target="_blank" rel="noopener">@storusmarketing Threads</a></cite>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">04 · HOW GUESTS FIND YOU</p>
+            <h2>손님이 샤오홍슈에서<br />매장을 찾는 과정</h2>
+          </div>
+          <ol class="rn-flow">
+            <li class="reveal">
+              <h3>중국어로 검색</h3>
+              <p>‘지역 + 음식’처럼 중국어로 검색해 근처 매장 후기를 찾습니다.</p>
+            </li>
+            <li class="reveal">
+              <h3>후기 비교</h3>
+              <p>사진, 가격, 주차, 예약 같은 실용 정보를 비교합니다.</p>
+            </li>
+            <li class="reveal">
+              <h3>저장</h3>
+              <p>마음에 드는 후기를 저장해 두고 방문 후보로 남깁니다.</p>
+            </li>
+            <li class="reveal">
+              <h3>방문</h3>
+              <p>저장해 둔 후기를 보고 실제로 매장을 찾아옵니다.</p>
+            </li>
+            <li class="reveal">
+              <h3>사진 보여주며 주문</h3>
+              <p>매장에서 후기 속 사진을 보여주며 그 메뉴를 주문합니다.</p>
+            </li>
+          </ol>
+          <div class="rn-check reveal">
+            <h3>사장님이 준비해 두면 좋은 것</h3>
+            <ul>
+              <li>통일된 중국어 매장 이름 — 후기마다 이름이 다르면 검색이 흩어집니다</li>
+              <li>대표 메뉴와 가격, 영업시간, 주차, 예약 방법 같은 실용 정보</li>
+              <li>구글맵·Yelp 정보와 실제 매장 정보의 일치</li>
+              <li>한 번이 아니라 매달 꾸준히 쌓이는 실제 방문 후기</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">05 · HOW STORUS WORKS</p>
+            <h2>Storus 샤오홍슈 마케팅은<br /><span class="hl">이렇게 합니다</span></h2>
+          </div>
+          <div class="rn-two">
+            <article class="rn-card reveal">
+              <h3>검증한 크리에이터만 섭외합니다</h3>
+              <p>LA·OC 중국어권 푸드 크리에이터를 섭외하기 전에 최근 조회수 흐름, 댓글 계정 구성, 팔로워 급증 여부를 확인합니다. 숫자만 큰 계정이 아니라, 실제로 반응을 만드는 크리에이터의 방문 후기가 쌓이도록 운영합니다.</p>
+            </article>
+            <article class="rn-card reveal d1">
+              <h3>매달 꾸준히 후기를 쌓습니다</h3>
+              <p>샤오홍슈는 검색 채널이라 후기가 쌓일수록 발견될 기회가 늘어납니다. 방문 일정 조율부터 게시 확인, 월간 성과 리포트까지 한 흐름으로 운영합니다. 요금제는 협업 월 4명의 Basic(월 $1,500)부터, 월 8명의 인플루언서 전용(월 $2,500)까지 있습니다.</p>
+            </article>
+            <article class="rn-card reveal">
+              <h3>실제 방문 경험만 다룹니다</h3>
+              <p>샤오홍슈 커뮤니티 규약은 실제 경험에 기반한 진솔한 공유를 핵심 가치로 두고, 협업처럼 이해관계가 있으면 밝히도록 합니다. 미국 FTC도 대가 관계 공개를 요구합니다. Storus는 실제 방문 경험만 다루고, 협업 사실은 투명하게, 가짜 계정이나 조작 없이 운영합니다.</p>
+            </article>
+            <article class="rn-card reveal d1">
+              <h3>다른 채널과 함께 운영합니다</h3>
+              <p>중국어권 손님에게는 샤오홍슈가 닿고, 그 밖의 손님에게는 Instagram·Yelp·구글이 닿습니다. 매장 상권과 목표 손님층을 보고 채널 비중을 상담에서 함께 정합니다.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">06 · RESULTS</p>
+            <h2>성과 예시</h2>
+            <p>사례는 익명으로 표기합니다. 아래 수치는 같은 기간의 변화이며, 단일 요인으로 단정할 수 없습니다.</p>
+          </div>
+          <div class="rn-two">
+            <article class="rn-card reveal">
+              <div class="num">+75<em>%</em></div>
+              <h3>한 식당, 계약 첫 달 Yelp 페이지 방문</h3>
+              <p>샤오홍슈 협업 위주(월 8건)로 운영한 한 식당은 계약 첫 달 Yelp 페이지 방문이 전월 5,982회에서 10,489회로 늘었습니다.</p>
+              <p class="src">기준: Yelp for Business 페이지 방문 수</p>
+            </article>
+            <article class="rn-card reveal d1">
+              <div class="num">약 2.3<em>배</em></div>
+              <h3>한 바비큐 레스토랑, Yelp 페이지 방문 월평균</h3>
+              <p>마케팅 시작 전 11개월 월평균 1,234회에서, 시작 후 12개월 월평균 2,895회로 늘었습니다.</p>
+              <p class="src">기준: Yelp for Business 페이지 방문 수</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="no">07 · FAQ</p>
+            <h2>자주 묻는 질문</h2>
+          </div>
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="rn-faq-a1" id="rn-faq-q1">중국 식당이 아니어도 샤오홍슈 마케팅이 되나요?<span class="chev" aria-hidden="true">+</span></button></h3>
+              <div class="faq-a" id="rn-faq-a1" role="region" aria-labelledby="rn-faq-q1" hidden>
+                <p>네. 중국어권 손님은 중식만이 아니라 바비큐, 카페, 디저트처럼 현지에서 경험할 수 있는 음식을 샤오홍슈에서 찾습니다. 실제로 Storus의 샤오홍슈 협업은 식당과 카페를 중심으로 운영되고 있습니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="rn-faq-a2" id="rn-faq-q2">중국어를 못 해도 되나요?<span class="chev" aria-hidden="true">+</span></button></h3>
+              <div class="faq-a" id="rn-faq-a2" role="region" aria-labelledby="rn-faq-q2" hidden>
+                <p>네. 크리에이터 섭외와 일정 조율, 후기 확인은 Storus가 운영합니다. 사장님은 방문한 크리에이터를 평소 손님처럼 맞아주시면 됩니다. 매장에서 사진을 보여주며 주문하는 손님이 늘 수 있으니, 대표 메뉴 사진이 메뉴판에 있으면 도움이 됩니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="rn-faq-a3" id="rn-faq-q3">얼마나 자주 해야 하나요?<span class="chev" aria-hidden="true">+</span></button></h3>
+              <div class="faq-a" id="rn-faq-a3" role="region" aria-labelledby="rn-faq-q3" hidden>
+                <p>샤오홍슈는 검색 채널이라 한 번의 게시보다 매달 꾸준히 후기가 쌓이는 편이 유리합니다. 요금제는 협업 월 4명의 Basic(월 $1,500)부터 월 8명의 인플루언서 전용(월 $2,500)까지 있으며, 채널 비중은 상담에서 정합니다.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="rn-faq-a4" id="rn-faq-q4">샤오홍슈와 Rednote는 같은 건가요?<span class="chev" aria-hidden="true">+</span></button></h3>
+              <div class="faq-a" id="rn-faq-a4" role="region" aria-labelledby="rn-faq-q4" hidden>
+                <p>네, 같은 플랫폼입니다. 샤오홍슈(小红书)가 원래 이름이고, Rednote는 2025년 1월 미국 이용자들이 몰리면서 널리 알려진 영어 이름입니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rn-sources reveal" style="margin-top: 56px;">
+            <h3>자료 출처</h3>
+            <ul>
+              <li><a href="https://www.reuters.com/legal/transactional/chinese-social-media-firm-xiaohongshu-taps-goldman-cicc-work-hong-kong-ipo-2026-06-16/" target="_blank" rel="noopener">Reuters</a> — 샤오홍슈 월간 활성 사용자 4억 명 이상 보도 (2026-06-16)</li>
+              <li><a href="https://marketingtochina.com/platforms/xiaohongshu-red-note/" target="_blank" rel="noopener">Marketing to China</a> — 하루 검색 8억 회 이상, 여성 67% 이상·30세 미만 65% 이상 (회사 발표·Lingxi 데이터 인용)</li>
+              <li><a href="https://hkbusinesswire.com/real-people-real-influence-xiaohongshus-native-marketing-model-seeding-debuts-at-cannes-lions/" target="_blank" rel="noopener">PR Newswire / HK Business Wire</a> — 칸 라이언즈 2025 샤오홍슈 발표 (‘젊은 사람들의 검색엔진’, 일반 이용자 트래픽 배분)</li>
+              <li><a href="https://techxplore.com/news/2025-01-tiktok-refugees-chinese-app-rednote.html" target="_blank" rel="noopener">The Conversation / TechXplore</a> — 2025년 1월 미국 앱스토어 1위, 이틀 만에 70만 명 이상 가입 (2025-01-16)</li>
+              <li><a href="https://www.pewresearch.org/social-trends/fact-sheet/asian-americans-chinese-in-the-u-s/" target="_blank" rel="noopener">Pew Research Center</a> — LA 메트로 중국계 인구 약 63만 명 (2021–23 ACS 분석)</li>
+              <li><a href="https://www.communityofcontrasts.org/reports/asian-americans-and-native-hawaiian-and-other-pacific-islanders-in-the-san-gabriel-valley-california" target="_blank" rel="noopener">Community of Contrasts</a> — 샌개브리얼밸리 중국계 인구 260,278명</li>
+              <li><a href="https://www.iie.org/news/open-doors-2025-press-release" target="_blank" rel="noopener">IIE Open Doors 2025</a> — 미국 내 중국인 유학생 265,919명 (2024/25 학년도)</li>
+              <li><a href="https://industry.visitcalifornia.com/our-impact/newsroom/market-spotlight--china" target="_blank" rel="noopener">Visit California</a> — 중국인 방미객의 캘리포니아 방문 38%, RED(샤오홍슈) 등 소셜 플랫폼 영향 (2025)</li>
+              <li><a href="https://knewsla.com/realestate/2024122210011/" target="_blank" rel="noopener">LA케이뉴스 칼럼</a> — 샤오홍슈 콘텐츠가 1년 내내 중국 손님을 불러다 준 이야기 (2024-12-22)</li>
+              <li><a href="https://knewsla.com/realestate/20241109788445/" target="_blank" rel="noopener">LA케이뉴스 칼럼</a> — ‘샤오홍슈’ 마케팅 칼럼 (2024-11-10)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="rn-cta">
+        <div class="wrap inner">
+          <h2 class="reveal">우리 매장도 중국 손님에게<br /><span class="hl">보이게</span> 하고 싶다면</h2>
+          <p class="reveal d1">매장 위치와 상권을 알려주시면, 샤오홍슈 비중을 어떻게 가져가는 게 맞는지 상담에서 함께 정해드립니다. 회원가입이나 로그인 없이 바로 남기실 수 있습니다.</p>
+          <div class="cta-row reveal d2">
+            <a class="btn big" href="#contact" data-track="contact_click" data-track-where="rednote-cta">무료 상담 문의하기</a>
+            <a class="btn big ghost" href="#pricing">요금제 보기</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <!-- 404 화면: 존재하지 않는 주소(해시)로 들어왔을 때 스크립트가 표시 -->
     <main id="page-404" hidden>
       <section class="notfound">
@@ -1599,6 +1984,7 @@
             <h4>바로가기</h4>
             <ul>
               <li><a href="#services">서비스 안내</a></li>
+              <li><a href="#xiaohongshu">샤오홍슈가 무엇인가요?</a></li>
               <li><a href="#process">진행 방식</a></li>
               <li><a href="#results">성과</a></li>
               <li><a href="#pricing">요금제</a></li>
@@ -1618,7 +2004,7 @@
           <span>© 2026 Streams of Water Inc (Storus Marketing). All rights reserved.</span>
           <a href="#privacy">개인정보 처리방침</a>
           <span>이 사이트는 온라인으로 운영되며, 방문 상담 사무실 주소는 공개하지 않습니다.</span>
-          <span>최종 업데이트: 2026년 12월 23일</span>
+          <span>최종 업데이트: 2026년 12월 25일</span>
         </div>
       </div>
       <div class="giant" aria-hidden="true">STORUS<em>.</em></div>
@@ -1795,7 +2181,8 @@
           about: "회사 소개 | Storus Marketing",
           faq: "자주 묻는 질문 | Storus Marketing",
           contact: "무료 상담 문의 | Storus Marketing",
-          privacy: "개인정보 처리방침 | Storus Marketing"
+          privacy: "개인정보 처리방침 | Storus Marketing",
+          xiaohongshu: "샤오홍슈(Rednote) 마케팅이란? 중국 손님을 데려오는 법 | Storus Marketing"
         };
         var titlesEn = {
           home: "Restaurant Influencer Marketing in LA | Storus Marketing",
@@ -1808,7 +2195,8 @@
           about: "About | Storus Marketing",
           faq: "FAQ | Storus Marketing",
           contact: "Free Consultation | Storus Marketing",
-          privacy: "Privacy Policy | Storus Marketing"
+          privacy: "Privacy Policy | Storus Marketing",
+          xiaohongshu: "What Is Rednote Marketing? Reaching Chinese-Speaking Guests | Storus Marketing"
         };
         var currentLang = "ko";
         function activeTitles() { return currentLang === "en" ? titlesEn : titles; }
@@ -1817,22 +2205,36 @@
         /* ---------- 알 수 없는 주소 → 맞춤 404 화면 ---------- */
         var mainPage = document.getElementById("page-main");
         var page404 = document.getElementById("page-404");
+        var pageRednote = document.getElementById("page-rednote");
         function route() {
           var hash = window.location.hash.replace(/^#\/?/, "");
+          if (hash === "rednote") { hash = "xiaohongshu"; }
           if (hash === "examples") {
             hash = "results";
             var resultsEl = document.getElementById("results");
             if (resultsEl) { resultsEl.scrollIntoView(); }
           }
-          if (hash && knownIds.indexOf(hash) === -1 && !document.getElementById(hash)) {
+          if (hash === "xiaohongshu") {
             mainPage.hidden = true;
+            page404.hidden = true;
+            pageRednote.hidden = false;
+            document.title = activeTitles().xiaohongshu;
+            window.scrollTo(0, 0);
+          } else if (hash && knownIds.indexOf(hash) === -1 && !document.getElementById(hash)) {
+            mainPage.hidden = true;
+            pageRednote.hidden = true;
             page404.hidden = false;
             header.classList.add("scrolled");
             document.title = currentLang === "en" ? "Page Not Found | Storus Marketing" : "페이지를 찾을 수 없습니다 | Storus Marketing";
             window.scrollTo(0, 0);
           } else {
+            var wasHidden = mainPage.hidden;
             mainPage.hidden = false;
             page404.hidden = true;
+            pageRednote.hidden = true;
+            if (wasHidden && hash && document.getElementById(hash)) {
+              document.getElementById(hash).scrollIntoView();
+            }
             if (hash && activeTitles()[hash]) { document.title = activeTitles()[hash]; }
             else if (!hash) { document.title = activeTitles().home; }
           }
@@ -2142,7 +2544,7 @@
           "성과": "Results",
           "연락처": "Contact",
           "이 사이트는 온라인으로 운영되며, 방문 상담 사무실 주소는 공개하지 않습니다.": "This site operates online; no walk-in office address is published.",
-          "최종 업데이트: 2026년 12월 23일": "Last updated: December 23, 2026",
+          "최종 업데이트: 2026년 12월 25일": "Last updated: December 25, 2026",
           "페이지를 찾을 수 없습니다": "Page not found",
           "주소가 바뀌었거나 잘못 입력된 것 같습니다. 아래 메뉴에서 찾으시는 내용을 확인해 보세요.": "The address may have changed or been mistyped. Try the links below.",
           "첫 화면으로 가기": "Go to homepage",
@@ -2167,6 +2569,140 @@
           "7. 개인정보 문의 담당": "7. Privacy contact",
           "담당: Sam Lee (Storus Marketing)": "Contact: Sam Lee (Storus Marketing)",
           "이메일:": "Email:",
+          "서비스 안내로 돌아가기": "Back to services",
+          "중국 손님은 오기 전에": "Before they visit,",
+          "먼저 봅니다": "is where they look first",
+          "샤오홍슈(Rednote)는 중국어권 손님이 맛집과 여행지를 검색해 저장하고, 그대로 찾아가는 라이프스타일 플랫폼입니다. LA·OC 식당이 중국어권 손님에게 발견되는 방법을, 최신 수치와 Storus의 실제 경험으로 정리했습니다.": "Rednote is the lifestyle platform where Chinese-speaking guests search for restaurants and places to visit, save what they like, and show up. Here is how LA and OC restaurants get discovered by those guests — with the latest numbers and Storus's own experience.",
+          "요금제 보기": "See pricing",
+          "4억": "400M",
+          "명 이상": "users+",
+          "월간 활성 사용자 (2026년 5월 회사 발표)": "Monthly active users (company announcement, May 2026)",
+          "8억": "800M",
+          "회 이상": "searches+",
+          "하루 검색 수 (2026년 5월 회사 발표)": "Searches per day (company announcement, May 2026)",
+          "약 63만": "~630K",
+          "명": "people",
+          "LA 메트로 중국계 인구 (Pew Research Center)": "Chinese population in metro LA (Pew Research Center)",
+          "2025년 미국을 찾은 중국인 방문객 중 캘리포니아를 방문한 비율 (Visit California)": "Share of Chinese visitors to the US who visited California in 2025 (Visit California)",
+          "샤오홍슈는 비상장사라 플랫폼 수치는 회사 발표 기준입니다. 출처는 페이지 아래에 모았습니다.": "Rednote's operator is privately held, so platform figures are as announced by the company. Sources are listed at the bottom of this page.",
+          "샤오홍슈(Rednote)가": "What is",
+          "무엇인가요?": "Rednote?",
+          "샤오홍슈(Rednote)는": "Rednote is",
+          "2013년 상하이에서 시작한 중국 최대 라이프스타일 플랫폼": "China's largest lifestyle platform, founded in Shanghai in 2013",
+          "입니다. 이용자는 사진과 영상으로 만든 짧은 후기인 ‘노트’로 맛집, 여행, 쇼핑 경험을 나누고, 다른 이용자는 그 노트를": ". Users share restaurant, travel, and shopping experiences as short photo-and-video reviews called “notes,” and other users",
+          "검색해서 저장한 뒤 실제로 방문": "search for those notes, save them, and actually visit",
+          "합니다.": ".",
+          "그래서 샤오홍슈는 단순한 SNS가 아니라 검색 채널에 가깝습니다. 회사는 2025년 칸 라이언즈 발표에서 이용자들이 샤오홍슈를": "That makes Rednote closer to a search channel than a social feed. At Cannes Lions in 2025, the company said users call it",
+          "‘생활 백과사전’, ‘젊은 사람들의 검색엔진’": "“a life encyclopedia” and “the search engine of young people.”",
+          "이라고 부른다고 소개했습니다. 팔로워가 적은 일반 이용자에게도 전체 트래픽의 절반 이상을 배분한다고 밝혀, 유명 계정이 아니어도 실제 방문 후기가 검색에 걸릴 수 있는 구조입니다.": "It also said more than half of all traffic goes to everyday users with few followers — so a genuine visit review can surface in search even without a famous account.",
+          "영어 이름": "The English name",
+          "는 2025년 1월에 널리 알려졌습니다. TikTok 금지 시한을 앞두고 미국 이용자들이 몰리면서 미국 애플 앱스토어 1위에 올랐고, 이틀 만에 70만 명 이상이 새로 가입했습니다(Reuters 보도 인용).": "became widely known in January 2025, when US users flocked to the app ahead of the TikTok ban deadline. It reached No. 1 on the US Apple App Store, with more than 700,000 new sign-ups in two days (as reported by Reuters).",
+          "명+": "users+",
+          "월간 활성 사용자": "Monthly active users",
+          "2025년 8월 회사 발표 기준 3억 5천만 명에서, 2026년 5월 발표에서는 4억 명 이상으로 늘었습니다.": "Up from 350 million in the company's August 2025 announcement to more than 400 million in May 2026.",
+          "출처: 회사 발표 (2026년 5월), Reuters 보도 (2026-06-16)": "Source: company announcement (May 2026); Reuters (2026-06-16)",
+          "회+": "searches+",
+          "하루 검색 수": "Searches per day",
+          "피드를 넘겨보는 것만큼, 궁금한 것을 직접 검색해 후기를 비교하는 이용이 많다는 뜻입니다.": "Users don't just scroll a feed — they actively search and compare reviews before deciding.",
+          "출처: 회사 발표 (2026년 5월)": "Source: company announcement (May 2026)",
+          "여성 이용자 비율": "Share of women users",
+          "30세 미만 이용자도 65% 이상입니다. 외식과 여행 정보를 먼저 찾아 저장하는 젊은 층이 중심입니다.": "Users under 30 also make up more than 65%. The core audience is young diners and travelers who research and save places first.",
+          "출처: 샤오홍슈 Lingxi 데이터 (2025년 12월, Dentsu China 보고서 인용)": "Source: Rednote Lingxi data (Dec 2025, via Dentsu China report)",
+          "왜 LA 식당에": "Why LA restaurants",
+          "샤오홍슈": "need Rednote",
+          "인가요?": "",
+          "중국어권 손님은 이미 남가주에 많이 살고, 계속 찾아옵니다. 문제는 그 손님이 매장을 찾는 곳이 Yelp나 구글이 아니라 샤오홍슈라는 점입니다.": "Chinese-speaking guests already live across Southern California and keep arriving. The catch: they find restaurants on Rednote, not on Yelp or Google.",
+          "LA 메트로 중국계 인구": "Chinese population in metro LA",
+          "뉴욕에 이어 미국에서 두 번째로 큰 규모입니다. 샌개브리얼밸리(SGV)에만 260,278명의 중국계 주민이 살고 있어, 그 지역에서는 중국어 후기가 곧 동네 입소문입니다.": "The second-largest in the US after New York. The San Gabriel Valley alone is home to 260,278 Chinese residents — there, Chinese-language reviews are the neighborhood word of mouth.",
+          "출처: Pew Research Center (2021–23 ACS 분석), Community of Contrasts 보고서": "Source: Pew Research Center (2021–23 ACS analysis); Community of Contrasts report",
+          "미국 내 중국인 유학생": "Chinese students in the US",
+          "2024/25 학년도 기준 인도에 이어 두 번째로 많은 유학생 그룹입니다. 새 동네에서 맛집을 찾을 때 가장 먼저 여는 앱이 샤오홍슈인 층입니다.": "The second-largest international student group in 2024/25, after India — exactly the audience that opens Rednote first in a new neighborhood.",
+          "출처: IIE Open Doors 2025 (2025-11-17)": "Source: IIE Open Doors 2025 (2025-11-17)",
+          "중국인 방미객의 캘리포니아 방문 비율": "Chinese US visitors who visit California",
+          "Visit California는 중국인 여행 계획이 모바일 중심이며, RED(샤오홍슈) 같은 소셜 플랫폼의 영향이 커지고 있다고 밝힙니다. 여행 전 저장해 둔 후기가 실제 방문으로 이어지는 구조입니다.": "Visit California notes that Chinese trip planning is mobile-first, with growing influence from social platforms like RED (Rednote). Reviews saved before a trip turn into actual visits.",
+          "출처: Visit California, Market Spotlight: China (2025)": "Source: Visit California, Market Spotlight: China (2025)",
+          "영어·한국어 채널만 운영하면 이 손님들에게는 매장이 보이지 않습니다.": "Run only English- and Korean-language channels, and your restaurant is invisible to these guests.",
+          "중국어 후기가 없으면 후보에도 오르지 못하고": "Without Chinese-language reviews, you don't even make the shortlist",
+          ", 후기가 쌓인 매장만 검색 결과에서 비교 대상이 됩니다.": " — only restaurants with reviews piling up get compared in search results.",
+          "Storus가 샤오홍슈를": "How Storus",
+          "시작하게 된 이야기": "found Rednote",
+          "시작은 한 고객사 사장님의 부탁이었습니다.": "It started with a request from one of our clients.",
+          "1년 넘게 중국 손님들이 올 때마다 직원에게 보여주는 사진": "For over a year, Chinese guests had been showing staff a photo",
+          "이 있는데, 그 사진이 어디서 온 것인지 찾아달라는 것이었습니다. 중국계 이민자 커뮤니티 사이트를 며칠 뒤졌지만 찾지 못했고, 결국 그 사진은 샤오홍슈에 올라온 매장 방문 후기였습니다.": "every time they came in, and the owner asked us to find where it came from. We searched Chinese immigrant community sites for days with no luck — the photo turned out to be from a Rednote review of the restaurant.",
+          "그 게시물은 좋아요 약 470개, 저장 821개, 댓글 99개 정도였는데,": "That post had about 470 likes, 821 saves, and 99 comments —",
+          "1년 내내 손님을 불러오고 있었습니다.": "and it had been bringing in guests all year.",
+          "샤오홍슈는 조회수가 작성자에게만 보여 좋아요로 가늠할 수밖에 없는데, Storus 운영 경험상 조회 1만 회당 좋아요 약 100개 정도로 추정합니다. 저장 수가 좋아요보다 많았다는 점이 핵심입니다. ‘나중에 가야지’ 하고 저장해 둔 사람들이 실제로 찾아온 것입니다.": "View counts on Rednote are visible only to the author, so likes are the yardstick; from Storus's operating experience we estimate roughly 100 likes per 10,000 views. The key detail: saves outnumbered likes. People who saved it “for later” actually showed up.",
+          "이후 그 크리에이터와 새 게시물 협업을 진행하고, 다른 고객사에도 샤오홍슈 크리에이터 협업을 시작하자 입소문이 났습니다.": "We then collaborated with that creator on a new post, and as Rednote creator collabs started at other clients too, word spread.",
+          "점심부터 테이블이 차고 대기 손님이 생기는": "Tables filling from lunch, with guests waiting",
+          "변화를 직접 확인한 뒤, 샤오홍슈는 Storus의 핵심 채널이 됐습니다.": "— after seeing that change firsthand, Rednote became a core Storus channel.",
+          "이유는 두 가지로 봅니다. 첫째, 과장 없는 실사용 후기 문화라 신뢰도가 높습니다. 둘째, 인스타그램이 지역과 무관하게 노출되는 것과 달리 샤오홍슈는 게시물 위치를 기반으로 하고, 이용자가": "We see two reasons. First, its culture of unexaggerated, real-use reviews earns trust. Second, unlike Instagram's location-agnostic exposure, Rednote is built on post locations, and users",
+          "‘지역 + 키워드’로 맛집을 검색": "search “area + keyword” for restaurants",
+          "합니다. 식당·카페처럼 위치가 중요한 업종에 맞는 채널입니다.": ". It is a channel made for location-driven businesses like restaurants and cafés.",
+          "“맛은 자신 있는데 손님이 안 온다”는 건 대부분 맛의 문제가 아니라, 아직 아는 사람이 없어서입니다.": "“Our food is great, but guests don't come” is usually not about the food — it's that nobody knows you yet.",
+          "Storus Marketing 칼럼과 Threads 글에서 —": "From Storus Marketing's column and Threads —",
+          "LA케이뉴스 칼럼 (2024-12-22)": "Knews LA column (2024-12-22)",
+          "손님이 샤오홍슈에서": "How guests find",
+          "매장을 찾는 과정": "your restaurant on Rednote",
+          "중국어로 검색": "Search in Chinese",
+          "‘지역 + 음식’처럼 중국어로 검색해 근처 매장 후기를 찾습니다.": "They search “area + food” in Chinese and browse nearby reviews.",
+          "후기 비교": "Compare reviews",
+          "사진, 가격, 주차, 예약 같은 실용 정보를 비교합니다.": "They compare photos, prices, parking, and reservations.",
+          "저장": "Save",
+          "마음에 드는 후기를 저장해 두고 방문 후보로 남깁니다.": "They save the reviews they like as visit candidates.",
+          "방문": "Visit",
+          "저장해 둔 후기를 보고 실제로 매장을 찾아옵니다.": "They show up, guided by the saved review.",
+          "사진 보여주며 주문": "Order from the photo",
+          "매장에서 후기 속 사진을 보여주며 그 메뉴를 주문합니다.": "At the table, they show the review photo and order that dish.",
+          "사장님이 준비해 두면 좋은 것": "Worth preparing on your side",
+          "통일된 중국어 매장 이름 — 후기마다 이름이 다르면 검색이 흩어집니다": "One consistent Chinese name for your restaurant — different names scatter search results",
+          "대표 메뉴와 가격, 영업시간, 주차, 예약 방법 같은 실용 정보": "Practical details: signature dishes and prices, hours, parking, reservations",
+          "구글맵·Yelp 정보와 실제 매장 정보의 일치": "Google Maps and Yelp listings that match reality",
+          "한 번이 아니라 매달 꾸준히 쌓이는 실제 방문 후기": "Real visit reviews that keep piling up month after month, not just once",
+          "Storus 샤오홍슈 마케팅은": "How Storus runs",
+          "이렇게 합니다": "Rednote marketing",
+          "검증한 크리에이터만 섭외합니다": "Only vetted creators",
+          "LA·OC 중국어권 푸드 크리에이터를 섭외하기 전에 최근 조회수 흐름, 댓글 계정 구성, 팔로워 급증 여부를 확인합니다. 숫자만 큰 계정이 아니라, 실제로 반응을 만드는 크리에이터의 방문 후기가 쌓이도록 운영합니다.": "Before booking LA/OC Chinese-speaking food creators, we check recent view trends, who is commenting, and any suspicious follower spikes — so reviews pile up from creators who actually move people, not just big numbers.",
+          "매달 꾸준히 후기를 쌓습니다": "Reviews that accumulate monthly",
+          "샤오홍슈는 검색 채널이라 후기가 쌓일수록 발견될 기회가 늘어납니다. 방문 일정 조율부터 게시 확인, 월간 성과 리포트까지 한 흐름으로 운영합니다. 요금제는 협업 월 4명의 Basic(월 $1,500)부터, 월 8명의 인플루언서 전용(월 $2,500)까지 있습니다.": "Rednote is a search channel: the more reviews accumulate, the more often you get discovered. Scheduling, post checks, and monthly reporting run as one operation. Plans run from Basic ($1,500/mo, 4 collabs) to Influencer Only ($2,500/mo, 8 collabs).",
+          "실제 방문 경험만 다룹니다": "Real visits only",
+          "샤오홍슈 커뮤니티 규약은 실제 경험에 기반한 진솔한 공유를 핵심 가치로 두고, 협업처럼 이해관계가 있으면 밝히도록 합니다. 미국 FTC도 대가 관계 공개를 요구합니다. Storus는 실제 방문 경험만 다루고, 협업 사실은 투명하게, 가짜 계정이나 조작 없이 운영합니다.": "Rednote's community rules center on honest sharing from real experience and require disclosing interests such as collabs; the US FTC likewise requires disclosing paid relationships. Storus works with real visits only, keeps collabs transparent, and uses no fake accounts or manipulation.",
+          "다른 채널과 함께 운영합니다": "Run alongside other channels",
+          "중국어권 손님에게는 샤오홍슈가 닿고, 그 밖의 손님에게는 Instagram·Yelp·구글이 닿습니다. 매장 상권과 목표 손님층을 보고 채널 비중을 상담에서 함께 정합니다.": "Rednote reaches Chinese-speaking guests; Instagram, Yelp, and Google reach everyone else. We set the channel mix together in the consultation, based on your trade area and target guests.",
+          "성과 예시": "Results",
+          "사례는 익명으로 표기합니다. 아래 수치는 같은 기간의 변화이며, 단일 요인으로 단정할 수 없습니다.": "Cases are shown anonymously. The figures below are changes over the same period and cannot be attributed to a single factor.",
+          "한 식당, 계약 첫 달 Yelp 페이지 방문": "A restaurant: Yelp page visits in the first contract month",
+          "샤오홍슈 협업 위주(월 8건)로 운영한 한 식당은 계약 첫 달 Yelp 페이지 방문이 전월 5,982회에서 10,489회로 늘었습니다.": "A restaurant run mainly on Rednote collabs (8 a month) saw Yelp page visits rise from 5,982 to 10,489 in its first contract month.",
+          "기준: Yelp for Business 페이지 방문 수": "Basis: Yelp for Business page visits",
+          "약 2.3": "~2.3",
+          "배": "x",
+          "한 바비큐 레스토랑, Yelp 페이지 방문 월평균": "A BBQ restaurant: average monthly Yelp page visits",
+          "마케팅 시작 전 11개월 월평균 1,234회에서, 시작 후 12개월 월평균 2,895회로 늘었습니다.": "From a monthly average of 1,234 over the 11 months before marketing to 2,895 over the 12 months after it began.",
+          "중국 식당이 아니어도 샤오홍슈 마케팅이 되나요?": "Does Rednote marketing work if we're not a Chinese restaurant?",
+          "네. 중국어권 손님은 중식만이 아니라 바비큐, 카페, 디저트처럼 현지에서 경험할 수 있는 음식을 샤오홍슈에서 찾습니다. 실제로 Storus의 샤오홍슈 협업은 식당과 카페를 중심으로 운영되고 있습니다.": "Yes. Chinese-speaking guests use Rednote to find local experiences — BBQ, cafés, desserts — not just Chinese food. Storus's Rednote collabs center on restaurants and cafés.",
+          "중국어를 못 해도 되나요?": "What if we don't speak Chinese?",
+          "네. 크리에이터 섭외와 일정 조율, 후기 확인은 Storus가 운영합니다. 사장님은 방문한 크리에이터를 평소 손님처럼 맞아주시면 됩니다. 매장에서 사진을 보여주며 주문하는 손님이 늘 수 있으니, 대표 메뉴 사진이 메뉴판에 있으면 도움이 됩니다.": "That's fine. Storus handles creator booking, scheduling, and review checks; you simply welcome visiting creators like regular guests. Photos of signature dishes on the menu help, since more guests may order by showing a photo.",
+          "얼마나 자주 해야 하나요?": "How often should we do it?",
+          "샤오홍슈는 검색 채널이라 한 번의 게시보다 매달 꾸준히 후기가 쌓이는 편이 유리합니다. 요금제는 협업 월 4명의 Basic(월 $1,500)부터 월 8명의 인플루언서 전용(월 $2,500)까지 있으며, 채널 비중은 상담에서 정합니다.": "Because Rednote is a search channel, reviews accumulating every month beat a one-off post. Plans run from Basic ($1,500/mo, 4 collabs) to Influencer Only ($2,500/mo, 8 collabs); the channel mix is set in the consultation.",
+          "샤오홍슈와 Rednote는 같은 건가요?": "Are Xiaohongshu and Rednote the same thing?",
+          "네, 같은 플랫폼입니다. 샤오홍슈(小红书)가 원래 이름이고, Rednote는 2025년 1월 미국 이용자들이 몰리면서 널리 알려진 영어 이름입니다.": "Yes — same platform. Xiaohongshu (小红书) is the original name; Rednote is the English name that spread when US users flocked to it in January 2025.",
+          "자료 출처": "Sources",
+          "— 샤오홍슈 월간 활성 사용자 4억 명 이상 보도 (2026-06-16)": "— Rednote monthly active users above 400 million (2026-06-16)",
+          "— 하루 검색 8억 회 이상, 여성 67% 이상·30세 미만 65% 이상 (회사 발표·Lingxi 데이터 인용)": "— 800M+ daily searches; 67%+ women, 65%+ under 30 (company announcements, Lingxi data)",
+          "— 칸 라이언즈 2025 샤오홍슈 발표 (‘젊은 사람들의 검색엔진’, 일반 이용자 트래픽 배분)": "— Rednote at Cannes Lions 2025 (“the search engine of young people,” traffic to everyday users)",
+          "— 2025년 1월 미국 앱스토어 1위, 이틀 만에 70만 명 이상 가입 (2025-01-16)": "— No. 1 on the US App Store in Jan 2025; 700,000+ sign-ups in two days (2025-01-16)",
+          "— LA 메트로 중국계 인구 약 63만 명 (2021–23 ACS 분석)": "— ~630,000 Chinese residents in metro LA (2021–23 ACS analysis)",
+          "— 샌개브리얼밸리 중국계 인구 260,278명": "— 260,278 Chinese residents in the San Gabriel Valley",
+          "— 미국 내 중국인 유학생 265,919명 (2024/25 학년도)": "— 265,919 Chinese students in the US (2024/25)",
+          "— 중국인 방미객의 캘리포니아 방문 38%, RED(샤오홍슈) 등 소셜 플랫폼 영향 (2025)": "— 38% of Chinese US visitors visit California; influence of RED (Rednote) and other social platforms (2025)",
+          "LA케이뉴스 칼럼": "Knews LA column",
+          "— 샤오홍슈 콘텐츠가 1년 내내 중국 손님을 불러다 준 이야기 (2024-12-22)": "— How Rednote content brought in Chinese guests all year (2024-12-22)",
+          "— ‘샤오홍슈’ 마케팅 칼럼 (2024-11-10)": "— Rednote marketing column (2024-11-10)",
+          "우리 매장도 중국 손님에게": "Want Chinese-speaking guests",
+          "보이게": "to find",
+          "하고 싶다면": "your restaurant too?",
+          "매장 위치와 상권을 알려주시면, 샤오홍슈 비중을 어떻게 가져가는 게 맞는지 상담에서 함께 정해드립니다. 회원가입이나 로그인 없이 바로 남기실 수 있습니다.": "Tell us your location and trade area, and we'll work out the right Rednote mix together in a consultation. No sign-up or login needed.",
+          "샤오홍슈가 무엇인가요?": "What is Rednote?",
+          "샤오홍슈(Rednote)에서": "Rednote",
           "본 방침은 웹사이트 개설 시점의 초안으로, 실제 운영 내용이 달라지면 그에 맞게 갱신합니다.": "This policy is a draft from the website's launch and will be updated if actual practices change."
         };
         var langBtn = document.getElementById("lang-toggle");
