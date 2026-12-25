@@ -721,11 +721,11 @@
         text-decoration: none; color: var(--ink); padding: 4px 2px;
       }
       .client-grid .avatar {
-        display: block; width: 96px; height: 96px; border-radius: 50%; padding: 4px; flex: none;
+        display: block; width: 96px; height: 96px; aspect-ratio: 1 / 1; border-radius: 50%; padding: 4px; flex: none; flex-shrink: 0;
         border: 3px solid var(--brand); background: var(--bg-raised);
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
-      .client-grid .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+      .client-grid .avatar img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; }
       .client-grid a:hover .avatar, .client-grid a:focus-visible .avatar {
         transform: translateY(-4px); border-color: var(--accent-strong);
         box-shadow: 0 12px 24px rgba(0, 151, 178, 0.28);
@@ -748,9 +748,12 @@
       @media (max-width: 560px) {
         .client-grid { gap: 32px 10px; }
         .client-grid li { flex-basis: calc((100% - 2 * 10px) / 3); }
-        .client-grid .avatar { width: min(78px, 100%); height: auto; aspect-ratio: 1; }
+        .client-grid .avatar { width: 78px; height: 78px; }
         .client-grid .cname { font-size: 14.5px; margin-top: 11px; }
         .client-grid .chandle { font-size: 11.5px; min-height: 2.8em; }
+      }
+      @media (max-width: 340px) {
+        .client-grid .avatar { width: 66px; height: 66px; }
       }
 
       /* ---------- 소개 ---------- */
