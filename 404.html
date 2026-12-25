@@ -359,6 +359,8 @@
         font-size: clamp(34px, 5vw, 58px); line-height: 1.14; margin: 0 0 18px; text-wrap: balance;
       }
       .sec-head h2 .hl { color: var(--accent); }
+      .br-m { display: none; }
+      @media (max-width: 600px) { .br-m { display: inline; } }
       .sec-head p { color: var(--ink-soft); font-size: 18px; margin: 0; max-width: 640px; }
       @media (max-width: 640px) { section.block { padding: 72px 0; } .sec-head { margin-bottom: 40px; } }
 
@@ -960,7 +962,7 @@
         <div class="wrap">
           <div class="sec-head reveal">
             <p class="no">01 · SERVICES</p>
-            <h2>레스토랑 인플루언서 마케팅부터<br />리뷰 관리까지 <span class="hl">한 팀</span>이 맡습니다</h2>
+            <h2>레스토랑 인플루언서 마케팅부터<br />리뷰 관리까지 <br class="br-m" /><span class="hl">한 팀</span>이 맡습니다</h2>
             <p>인플루언서 섭외만 따로, 계정 운영만 따로 맡기면 마케팅이 끊깁니다. Storus는 섭외·촬영·게시·리뷰·리포트까지 하나의 흐름으로 운영합니다.</p>
           </div>
           <div class="services-layout">

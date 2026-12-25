@@ -435,6 +435,8 @@
         font-size: clamp(34px, 5vw, 58px); line-height: 1.14; margin: 0 0 18px; text-wrap: balance;
       }
       .sec-head h2 .hl { color: var(--accent); }
+      .br-m { display: none; }
+      @media (max-width: 600px) { .br-m { display: inline; } }
       .sec-head p { color: var(--ink-soft); font-size: 18px; margin: 0; max-width: 640px; }
       @media (max-width: 640px) { section.block { padding: 72px 0; } .sec-head { margin-bottom: 40px; } }
 
@@ -1036,7 +1038,7 @@
         <div class="wrap">
           <div class="sec-head reveal">
             <p class="no">01 · SERVICES</p>
-            <h2>From restaurant influencer marketing<br />to review management — <span class="hl">one team</span>handles it all</h2>
+            <h2>From restaurant influencer marketing<br />to review management — <br class="br-m" /><span class="hl">one team</span>handles it all</h2>
             <p>Splitting influencer outreach and account management across vendors breaks the flow. Storus runs outreach, shoots, posting, reviews, and reporting as one operation.</p>
           </div>
           <div class="services-layout">
