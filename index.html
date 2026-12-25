@@ -639,9 +639,9 @@
         display: flex; flex-wrap: wrap; justify-content: center;
         gap: 40px 18px;
       }
-      .client-grid li { flex: 0 0 calc((100% - 5 * 18px) / 6); display: flex; }
+      .client-grid li { flex: 0 0 calc((100% - 5 * 18px) / 6); display: flex; min-width: 0; }
       .client-grid a {
-        flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+        flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
         text-decoration: none; color: var(--ink); padding: 4px 2px;
       }
       .client-grid .avatar {
@@ -659,11 +659,12 @@
         display: flex; align-items: flex-start; justify-content: center;
         font-family: "Sora", "Pretendard Variable", sans-serif;
         font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
       }
       .client-grid a:hover .cname { color: var(--accent); }
       .client-grid .chandle {
         margin-top: 3px; width: 100%; min-height: 1.4em;
-        font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink-faint); word-break: break-all;
+        font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink-faint); word-break: break-all; overflow-wrap: anywhere;
       }
       @media (max-width: 900px) {
         .client-grid li { flex-basis: calc((100% - 3 * 18px) / 4); }
@@ -671,7 +672,7 @@
       @media (max-width: 560px) {
         .client-grid { gap: 32px 10px; }
         .client-grid li { flex-basis: calc((100% - 2 * 10px) / 3); }
-        .client-grid .avatar { width: 78px; height: 78px; }
+        .client-grid .avatar { width: min(78px, 100%); height: auto; aspect-ratio: 1; }
         .client-grid .cname { font-size: 14.5px; margin-top: 11px; }
         .client-grid .chandle { font-size: 11.5px; min-height: 2.8em; }
       }
@@ -1421,7 +1422,7 @@
             <li><a href="https://www.instagram.com/moobongri.cerritos" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/9aa852f285ce91c2.jpg" alt="Moobongri Cerritos 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Moobongri</span><span class="chandle">@moobongri.cerritos</span></a></li>
             <li><a href="https://www.instagram.com/chailan.irvine" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/023a8300011e03c9.jpg" alt="Chai Lan 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Chai Lan</span><span class="chandle">@chailan.irvine</span></a></li>
             <li><a href="https://www.instagram.com/mansun.sushi" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/3887bb3503bd293c.jpg" alt="Mansun Sushi 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Mansun Sushi</span><span class="chandle">@mansun.sushi</span></a></li>
-            <li><a href="https://www.instagram.com/kotedaeji.kbbq" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/8d3127ba642d5b02.jpg" alt="KoteDaeJi 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">KoteDaeJi</span><span class="chandle">@kotedaeji.kbbq</span></a></li>
+            <li><a href="https://www.instagram.com/kotedaeji/" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/8d3127ba642d5b02.jpg" alt="KoteDaeJi 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">KoteDaeJi</span><span class="chandle">@kotedaeji</span></a></li>
             <li><a href="https://www.instagram.com/ohsushi_oxnard" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/230fbdfbd5630938.jpg" alt="Oh! Sushi 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Oh! Sushi</span><span class="chandle">@ohsushi_oxnard</span></a></li>
             <li><a href="https://www.instagram.com/loveletter.lahabra" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/f0a2d0b76d09330a.jpg" alt="Love Letter 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Love Letter</span><span class="chandle">@loveletter.lahabra</span></a></li>
             <li><a href="https://www.instagram.com/yigah.irvine" target="_blank" rel="noopener"><span class="avatar"><img src="/assets/img/6b155b8db99cf9d0.jpg" alt="Yigah 인스타그램 프로필 사진" width="150" height="150" loading="lazy" /></span><span class="cname">Yigah</span><span class="chandle">@yigah.irvine</span></a></li>
