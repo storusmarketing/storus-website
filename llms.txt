@@ -1,10 +1,10 @@
 # Storus Marketing
 
-> Storus Marketing (Streams of Water Inc) is a marketing agency for Korean restaurants and cafes in Los Angeles, Orange County and Southern California. It provides restaurant influencer marketing on Instagram, TikTok and Xiaohongshu (Rednote), Instagram account management, Yelp and Google review management, delivery app management, photo and video content, monthly performance reports, and SEO / AI search marketing. Founded November 2024, based in La Habra, CA, serving all of Southern California online.
+> Storus Marketing (Streams of Water Inc) is a marketing agency for Korean restaurants and cafes in Los Angeles, Orange County and Southern California. It provides restaurant influencer marketing on Instagram, TikTok and Rednote, Instagram account management, Yelp and Google review management, delivery app management, photo and video content, monthly performance reports, and SEO / AI search marketing. Founded November 2024, based in La Habra, CA, serving all of Southern California online.
 
 ## Services
 
-- Restaurant influencer marketing: vetting and booking micro foodie influencers on Instagram, TikTok and Xiaohongshu (Rednote), including scheduling and a content approval step
+- Restaurant influencer marketing: vetting and booking micro foodie influencers on Instagram, TikTok and Rednote, including scheduling and a content approval step
 - Instagram account management: content planning and posting, profile optimization
 - Yelp and Google review management: optimizing Yelp and Google Business Profile (Google Maps) listings and responding to reviews. Storus does not fabricate or manipulate reviews
 - Delivery app management: menu setup, promotions and other delivery channel support
