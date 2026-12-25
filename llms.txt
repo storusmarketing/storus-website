@@ -4,7 +4,7 @@
 
 ## Services
 
-- Restaurant influencer marketing: vetting and booking micro foodie influencers on Instagram, TikTok and Rednote, including scheduling and a content approval step
+- Restaurant influencer marketing: vetting and booking micro foodie influencers on Instagram, TikTok and Rednote, including scheduling
 - Instagram account management: content planning and posting, profile optimization
 - Yelp and Google review management: optimizing Yelp and Google Business Profile (Google Maps) listings and responding to reviews. Storus does not fabricate or manipulate reviews
 - Delivery app management: menu setup, promotions and other delivery channel support
