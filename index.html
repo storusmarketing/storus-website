@@ -497,20 +497,7 @@
       @media (max-width: 460px) { .steps { grid-template-columns: 1fr; } }
 
       /* ---------- 성과 ---------- */
-      .outcome-cum {
-        display: grid; grid-template-columns: repeat(4, 1fr);
-        border-top: 2px solid var(--ink); border-bottom: 1.5px solid var(--line);
-        margin-bottom: 26px;
-      }
-      .outcome-cum .oc { padding: 28px 26px 30px 0; }
-      .outcome-cum .oc + .oc { border-left: 1.5px solid var(--line); padding-left: 26px; }
-      .outcome-cum .oc-num {
-        font-family: "Sora", "Pretendard Variable", sans-serif; font-weight: 800;
-        font-size: clamp(34px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap;
-      }
-      .outcome-cum .oc-num em { font-style: normal; color: var(--accent); font-size: 0.55em; }
-      .outcome-cum .oc-cap { margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
-      .outcome-cum-note { margin: -12px 0 34px; color: var(--ink-faint); font-size: 13.5px; font-weight: 600; }
+      .outcome-cum-note { margin: -28px 0 28px; color: var(--ink-faint); font-size: 13.5px; font-weight: 600; }
 
       .outcome-main {
         background: var(--bg-band); color: #eef7f9; border: 2px solid var(--ink);
@@ -625,11 +612,6 @@
         .outcome-big { text-align: left; }
       }
       @media (max-width: 640px) {
-        .outcome-cum { grid-template-columns: 1fr 1fr; }
-        .outcome-cum .oc { padding: 22px 12px 24px 0; }
-        .outcome-cum .oc + .oc { padding-left: 16px; }
-        .outcome-cum .oc:nth-child(3) { border-left: 0; padding-left: 0; }
-        .outcome-cum .oc:nth-child(n+3) { border-top: 1.5px solid var(--line); }
         .outcome-main { padding: 32px 22px 28px; }
         .outcome-delivery { padding: 32px 22px 28px; }
         .od-bar-row { grid-template-columns: 54px 1fr 50px; gap: 10px; }
@@ -1228,13 +1210,6 @@
             <p>협업 건수보다 중요한 건 그 뒤에 나타난 변화입니다. 손님이 매장을 검색하고, 페이지를 열어보고, 배달로 주문하고, 예약으로 이어진 기록만 골라 보여드립니다.</p>
           </div>
 
-          <!-- 매출·방문 성과 요약 -->
-          <div class="outcome-cum reveal" aria-label="성과 요약: 함께한 브랜드 41개, 한 바비큐 레스토랑 배달앱 주당 매출 +336%, 같은 레스토랑 Yelp 페이지 방문 월평균 +135%, 한 식당 계약 첫 달 Yelp 페이지 방문 +75%">
-            <div class="oc"><div class="oc-num">41<em>개</em></div><div class="oc-cap">함께한 브랜드</div></div>
-            <div class="oc"><div class="oc-num">+336<em>%</em></div><div class="oc-cap">한 바비큐 레스토랑<br />배달앱 주당 매출</div></div>
-            <div class="oc"><div class="oc-num">+135<em>%</em></div><div class="oc-cap">한 바비큐 레스토랑<br />Yelp 페이지 방문 월평균</div></div>
-            <div class="oc"><div class="oc-num">+75<em>%</em></div><div class="oc-cap">한 식당<br />계약 첫 달 Yelp 페이지 방문</div></div>
-          </div>
           <p class="outcome-cum-note">사례는 익명으로 표기합니다 · 기준: 배달앱 주간 정산서와 Yelp for Business 페이지 방문 수</p>
 
           <!-- 바비큐 레스토랑 배달 매출 사례: 마케팅 시작 전후 배달앱 주간 정산 (브랜드명·날짜·금액 비공개) -->
