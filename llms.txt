@@ -61,3 +61,10 @@ Storus Marketing(Streams of Water Inc)은 LA·OC·남가주 한인 식당·카�
 - [LA 식당 샤오홍슈(Rednote) 마케팅: 중국 손님이 찾아오게 하는 법](https://storusmarketing.com/blog/xiaohongshu-restaurant-marketing-la/): LA·남가주 식당이 중국어권 손님에게 발견되려면 왜 샤오홍슈(Rednote)가 필요할까요? 최신 데이터, 손님이 식당을 찾는 과정, 사장님이 준비할 것, 협업할 때 지켜야 할 규칙까지 정리했습니다.
 - [LA 푸드 인플루언서 고르는 법: 가짜 팔로워·댓글 품앗이 거르기](https://storusmarketing.com/blog/how-to-vet-food-influencers-la/): LA 식당 인플루언서 협업, 누구와 해야 할까요? 팔로워 수 대신 봐야 할 숫자, 가짜 팔로워와 댓글 품앗이를 거르는 방법, 먹방·맛집 크리에이터를 고르는 기준을 Storus 검증 경험으로 정리했습니다.
 <!-- blog:end -->
+
+<!-- areas:start -->
+## Area pages (Korean)
+- [LA 한인타운 식당 마케팅](https://storusmarketing.com/koreatown-restaurant-marketing/): 식당이 몰려 있는 LA 한인타운(코리아타운)에서 손님의 비교 목록에 들어가는 방법. 구글맵·Yelp 정리, 검증된 푸드 인플루언서 협업, 한인·비한인 손님을 함께 잡는 채널 운영을 Storus Marketing이 맡습니다.
+- [SGV·중국어권 손님 대상 식당 마케팅](https://storusmarketing.com/sgv-chinese-guest-restaurant-marketing/): 샌개브리얼밸리(SGV) 식당이 중국어권 손님에게 발견되는 방법. 샤오홍슈(Rednote) 크리에이터 협업, 중국어 정보 정리, 배달앱 HungryPanda·Fantuan 관리까지 Storus Marketing이 함께합니다.
+- [오렌지카운티(OC) 식당 마케팅](https://storusmarketing.com/orange-county-restaurant-marketing/): 오렌지카운티(OC) 식당이 동네 손님에게 먼저 떠오르는 방법. 구글맵 검색, 인스타그램, 동네 푸드 크리에이터 협업, 배달앱까지 La Habra에 기반을 둔 Storus Marketing이 함께 운영합니다.
+<!-- areas:end -->

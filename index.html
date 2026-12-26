@@ -763,6 +763,34 @@
       .contact-info .channel span { font-weight: 800; font-size: 19px; word-break: break-all; letter-spacing: -0.01em; }
       .reply-note { background: var(--accent-soft); border-radius: var(--radius); padding: 22px 24px; font-size: 15.5px; color: var(--ink-soft); margin-top: 26px; }
       .reply-note strong { color: var(--ink); display: block; margin-bottom: 5px; font-size: 16.5px; }
+      /* 문의 두 갈래: 식당 사장님(무료 상담) / 푸드 크리에이터(협업 지원) */
+      .contact-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 52px; }
+      .path-card {
+        display: flex; flex-direction: column; align-items: flex-start;
+        background: var(--bg-raised); border: 1.5px solid var(--line); border-radius: 22px;
+        padding: 34px 32px 30px;
+      }
+      .path-card.creator { background: var(--bg-band); color: #eef7f9; border-color: var(--bg-band); }
+      .path-card .path-tag {
+        display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em;
+        color: var(--on-accent); background: var(--accent);
+        padding: 5px 13px; border-radius: 999px; margin: 0 0 18px;
+      }
+      .path-card.creator .path-tag { color: #04222b; background: var(--accent-bright); }
+      .path-card h3 { margin: 0 0 12px; font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+      .path-card p { margin: 0 0 26px; color: var(--ink-soft); font-size: 16.5px; }
+      .path-card.creator p { color: #bfd9de; }
+      .path-card .btn { margin-top: auto; }
+      .path-card.creator .btn { background: #ffffff; border-color: #ffffff; color: #006377; }
+      .path-card.creator .btn:hover { background: var(--brand); border-color: var(--brand); color: #ffffff; }
+      .path-card .path-note { margin: 16px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink-faint); }
+      .path-card.creator .path-note { color: #9fc3cb; }
+      #creator-apply, #inquiry-form { scroll-margin-top: 92px; }
+      @media (max-width: 760px) {
+        .contact-paths { grid-template-columns: 1fr; align-items: start; margin-bottom: 44px; }
+        .path-card { padding: 28px 24px 26px; }
+        .path-card .btn { width: 100%; }
+      }
       form.inquiry { background: var(--bg-raised); border: 2px solid var(--ink); border-radius: 22px; padding: 40px; box-shadow: var(--shadow-hard); }
       form.inquiry .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       .field { margin-bottom: 20px; }
@@ -1583,6 +1611,21 @@
             <h2>무료 상담, <span class="hl">지금</span> 시작하세요</h2>
             <p>회원가입이나 로그인 없이 바로 남기실 수 있습니다. 매장 상황과 궁금한 점을 적어주세요. 어떤 플랜이 맞는지도 상담에서 함께 정해드립니다.</p>
           </div>
+          <div class="contact-paths">
+            <article class="path-card reveal">
+              <p class="path-tag">식당 사장님</p>
+              <h3>사장님이신가요?</h3>
+              <p>무료 상담으로 매장 상황과 목표를 먼저 듣고, 맞는 요금제와 서비스 구성을 제안드립니다. 아래 폼에서 바로 남기실 수 있습니다.</p>
+              <a class="btn" href="#inquiry-form" data-track="contact_click" data-track-where="contact-owner-path">무료 상담 문의하기</a>
+            </article>
+            <article class="path-card creator reveal d1" id="creator-apply">
+              <p class="path-tag">푸드 크리에이터</p>
+              <h3>크리에이터이신가요?</h3>
+              <p>남가주 식당 협업에 함께할 푸드 크리에이터를 찾고 있습니다. 지원해주시면 검토 후, 맞는 캠페인이 있을 때 연락드립니다.</p>
+              <a class="btn" href="mailto:storusmarketing@gmail.com?subject=%5BCreator%20Application%5D%20Storus%20Marketing&amp;body=Hi%20Storus%20Marketing%20team%2C%0A%0AI%20would%20like%20to%20apply%20as%20a%20food%20creator.%0A%0AName%3A%0AInstagram%20handle%3A%0ATikTok%20or%20Rednote%20%28optional%29%3A%0AWhere%20you%27re%20based%20%28city%20or%20area%29%3A%0ATypes%20of%20food%20content%20you%20make%3A%0AAnything%20else%20you%27d%20like%20us%20to%20know%3A%0A" data-track="contact_click" data-track-where="creator-apply">협업 지원하기</a>
+              <p class="path-note">지원해주신 계정은 저희 기준으로 검증한 뒤 연락드립니다.</p>
+            </article>
+          </div>
           <div class="contact-grid">
             <div class="contact-info reveal">
               <h3>바로 연락하기</h3>
@@ -2012,6 +2055,9 @@
               <li><a href="#services">서비스 안내</a></li>
               <li><a href="/xiaohongshu/">샤오홍슈가 무엇인가요?</a></li>
               <li><a href="/blog/">블로그</a></li>
+              <li><a href="/koreatown-restaurant-marketing/">한인타운 식당 마케팅</a></li>
+              <li><a href="/sgv-chinese-guest-restaurant-marketing/">SGV 중국어권 손님 마케팅</a></li>
+              <li><a href="/orange-county-restaurant-marketing/">오렌지카운티 식당 마케팅</a></li>
               <li><a href="#process">진행 방식</a></li>
               <li><a href="#results">성과</a></li>
               <li><a href="#pricing">요금제</a></li>
@@ -2025,6 +2071,7 @@
               <li><a href="mailto:storusmarketing@gmail.com">storusmarketing@gmail.com</a></li>
               <li><a href="https://www.instagram.com/storusmarketing" target="_blank" rel="noopener">Instagram @storusmarketing</a></li>
               <li><a href="#contact" data-track="contact_click" data-track-where="footer">무료 상담 문의하기</a></li>
+              <li><a href="#creator-apply" data-track="contact_click" data-track-where="footer-creator">크리에이터 지원</a></li>
             </ul>
           </div>
         </div>
@@ -2573,6 +2620,15 @@
           "시작하세요": "now",
           "회원가입이나 로그인 없이 바로 남기실 수 있습니다. 매장 상황과 궁금한 점을 적어주세요. 어떤 플랜이 맞는지도 상담에서 함께 정해드립니다.": "No sign-up or login needed. Tell us about your restaurant and your questions — we'll also work out which plan fits.",
           "바로 연락하기": "Contact us directly",
+          "식당 사장님": "For restaurant owners",
+          "사장님이신가요?": "Are you a restaurant owner?",
+          "무료 상담으로 매장 상황과 목표를 먼저 듣고, 맞는 요금제와 서비스 구성을 제안드립니다. 아래 폼에서 바로 남기실 수 있습니다.": "Start with a free consultation — tell us about your restaurant and goals, and we'll suggest the plan and services that fit. Use the form below to get started.",
+          "푸드 크리에이터": "For food creators",
+          "크리에이터이신가요?": "Are you a food creator?",
+          "남가주 식당 협업에 함께할 푸드 크리에이터를 찾고 있습니다. 지원해주시면 검토 후, 맞는 캠페인이 있을 때 연락드립니다.": "We're looking for food creators to collaborate with Southern California restaurants. Apply below, and we'll reach out when a campaign fits.",
+          "협업 지원하기": "Apply as a creator",
+          "지원해주신 계정은 저희 기준으로 검증한 뒤 연락드립니다.": "Every application is reviewed before we reach out.",
+          "크리에이터 지원": "For creators",
           "폼이 번거로우시면 이메일이나 인스타그램 DM으로도 문의를 받습니다.": "Prefer not to use the form? Email or Instagram DM works too.",
           "답변 안내": "How we reply",
           "문의를 남겨주시면 확인 후 순차적으로 연락드립니다. 상담은 온라인으로 진행되며, 남가주 전역의 매장과 함께 일하고 있습니다.": "We reply in the order inquiries are received. Consultations are held online, and we work with restaurants across Southern California.",
