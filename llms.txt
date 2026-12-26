@@ -51,3 +51,11 @@ Storus Marketing(Streams of Water Inc)은 LA·OC·남가주 한인 식당·카�
 ## Rednote guide
 - What is Rednote (샤오홍슈) and why LA restaurants use it: https://storusmarketing.com/xiaohongshu/ (English: https://storusmarketing.com/en/xiaohongshu/)
 - Key public figures cited on that page: 400M+ monthly users and 800M+ daily searches (company announcement, May 2026); about 630,000 Chinese Americans in the LA metro (Pew Research, 2021–23 ACS).
+
+<!-- blog:start -->
+## Blog (Korean)
+- Index: https://storusmarketing.com/blog/
+- [LA 식당 마케팅 가이드: 구글·Yelp부터 인플루언서, 샤오홍슈까지](https://storusmarketing.com/blog/la-restaurant-marketing-guide/): LA 식당 홍보를 처음 고민하는 사장님을 위한 순서별 가이드. 구글맵·Yelp 정리, 검증된 인플루언서 협업, 중국 손님을 위한 샤오홍슈(Rednote), 그리고 성과를 숫자로 확인하는 방법까지 정리했습니다.
+- [LA 식당 샤오홍슈(Rednote) 마케팅: 중국 손님이 찾아오게 하는 법](https://storusmarketing.com/blog/xiaohongshu-restaurant-marketing-la/): LA·남가주 식당이 중국어권 손님에게 발견되려면 왜 샤오홍슈(Rednote)가 필요할까요? 최신 데이터, 손님이 식당을 찾는 과정, 사장님이 준비할 것, 협업할 때 지켜야 할 규칙까지 정리했습니다.
+- [LA 푸드 인플루언서 고르는 법: 가짜 팔로워·댓글 품앗이 거르기](https://storusmarketing.com/blog/how-to-vet-food-influencers-la/): LA 식당 인플루언서 협업, 누구와 해야 할까요? 팔로워 수 대신 봐야 할 숫자, 가짜 팔로워와 댓글 품앗이를 거르는 방법, 먹방·맛집 크리에이터를 고르는 기준을 Storus 검증 경험으로 정리했습니다.
+<!-- blog:end -->
