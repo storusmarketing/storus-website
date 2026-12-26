@@ -236,12 +236,13 @@
         color: #fff;
         transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
       }
-      header.site.scrolled {
+      header.site.scrolled, header.site.menu-open {
         background: var(--header-bg);
         color: var(--ink);
         backdrop-filter: blur(14px);
         box-shadow: 0 1px 0 var(--line);
       }
+      header.site.menu-open { background: var(--bg); }
       .nav { display: flex; align-items: center; gap: 28px; height: 72px; }
       .brand { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 11px; margin-right: auto; }
       .brand .logo { width: 42px; height: 42px; border-radius: 10px; flex: none; }
@@ -253,6 +254,21 @@
       nav.menu a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent-bright); transition: width 0.25s ease; }
       nav.menu a:hover { opacity: 1; }
       nav.menu a:hover::after { width: 100%; }
+      .menu-toggle {
+        display: none; flex: none; cursor: pointer;
+        width: 46px; height: 46px; border-radius: 999px;
+        background: transparent; color: inherit; border: 2px solid currentColor;
+        flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        padding: 0; transition: transform 0.15s ease;
+      }
+      .menu-toggle:active { transform: scale(0.96); }
+      .menu-toggle span {
+        display: block; width: 20px; height: 2.5px; border-radius: 2px;
+        background: currentColor; transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      header.site.menu-open .menu-toggle span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+      header.site.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+      header.site.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
       .btn {
         white-space: nowrap;
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -266,8 +282,30 @@
       .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
       .btn.ghost:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
       @media (max-width: 1320px) { nav.menu { gap: 14px; } nav.menu a { font-size: 14px; } .nav { gap: 16px; } .brand .sub { display: none; } }
-      @media (max-width: 900px) { nav.menu { display: none; } }
-      @media (max-width: 480px) { .brand .sub { display: none; } }
+      @media (max-width: 900px) {
+        .menu-toggle { display: inline-flex; }
+        nav.menu {
+          display: none; position: absolute; top: 100%; left: 0; right: 0;
+          flex-direction: column; gap: 0;
+          background: var(--bg);
+          border-bottom: 1.5px solid var(--line);
+          box-shadow: 0 24px 40px rgba(3, 32, 40, 0.18);
+          padding: 8px 24px 16px;
+          max-height: calc(100svh - 72px); overflow-y: auto;
+        }
+        header.site.menu-open nav.menu { display: flex; }
+        nav.menu a { font-size: 18px; opacity: 1; padding: 15px 2px; border-top: 1px solid var(--line); }
+        nav.menu a:first-child { border-top: 0; }
+        nav.menu a::after { display: none; }
+      }
+      @media (max-width: 480px) {
+        .brand .sub { display: none; }
+        .wrap.nav { padding: 0 16px; gap: 8px; }
+        .brand .logo { width: 38px; height: 38px; }
+        .brand .mark { font-size: 21px; }
+        .wrap.nav .lang-toggle { padding: 10px 16px; }
+        nav.menu { padding-left: 16px; padding-right: 16px; }
+      }
 
       /* ---------- 히어로 ---------- */
       .hero { position: relative; overflow: hidden; background: var(--bg-band); color: #fff; min-height: 100svh; display: flex; flex-direction: column; }
@@ -333,7 +371,7 @@
       .marquee .chunk i { font-style: normal; font-size: 15px; opacity: 0.85; }
       @keyframes marquee { to { transform: translateX(-50%); } }
       .marquee.clients { background: var(--bg); color: var(--ink); border-bottom: 1.5px solid var(--line); padding: 26px 0 30px; }
-      .marquee.clients .track { animation-duration: 84s; animation-direction: reverse; }
+      .marquee.clients .track { animation-duration: 72s; animation-direction: reverse; }
       .marquee.clients .chunk span { font-size: clamp(20px, 3vw, 30px); letter-spacing: -0.01em; color: var(--ink-soft); }
       .marquee.clients .chunk i { color: var(--accent); opacity: 1; }
       .clients-label { text-align: center; margin: 0; padding: 30px 24px 4px; font-family: "Sora", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.24em; color: var(--ink-faint); background: var(--bg); }
@@ -952,17 +990,17 @@
           <span class="mark">storus<em>.</em></span>
           <span class="sub">MARKETING</span>
         </a>
-        <nav class="menu" aria-label="주요 메뉴">
-          <a href="#services">인플루언서 마케팅</a>
-          <a href="/xiaohongshu/">샤오홍슈가 무엇인가요?</a>
-          <a href="/blog/">블로그</a>
-          <a href="#process">진행 방식</a>
-          <a href="#results">성과 사례</a>
+        <nav class="menu" id="site-menu" aria-label="주요 메뉴">
+          <a href="#services">서비스</a>
+          <a href="/xiaohongshu/">샤오홍슈(Rednote)</a>
+          <a href="#results">성과</a>
           <a href="#pricing">요금제</a>
           <a href="#clients">클라이언트</a>
-          <a href="#faq">자주 묻는 질문</a>
+          <a href="/blog/">블로그</a>
+          <a href="#contact">문의</a>
         </nav>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to English">English</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -1021,13 +1059,14 @@
 
       <!-- 클라이언트 마퀴 -->
       <p class="clients-label">STORUS와 함께해 온 브랜드</p>
-      <div class="marquee clients" aria-label="함께해 온 브랜드: Sugar Nail, Bagelier, LEE GA, DOMO Arcadia, Umma Kitchen, Oh My Crab, RH BBQ, Yupdduk Irvine, ATO Handroll Bar, JangTuh Bossam, COCORI K-Food, Wharo Korean BBQ, Tofu Bean, Sobok Sobok, ShinChon, BIVA, Kkondae K-BBQ, Bonjuk, Soondol Tofu, Monster Kimbap, Moobongri, Chai Lan, Mansun Sushi, KoteDaeJi, Oh! Sushi, Love Letter, Yigah, Olive Seed">
+      <!-- 브랜드 마퀴: 팔로워 상위 12개만 표시 (아래 클라이언트 섹션과 같은 순서·범위, 숫자는 표시하지 않음) -->
+      <div class="marquee clients" aria-label="함께해 온 브랜드: Sugar Nail, Bagelier, LEE GA, DOMO Arcadia, Umma Kitchen, Oh My Crab, RH BBQ, Yupdduk Irvine, ATO Handroll Bar, JangTuh Bossam, COCORI K-Food, Wharo Korean BBQ">
         <div class="track" aria-hidden="true">
           <div class="chunk">
-            <span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i><span>Tofu Bean</span><i>✦</i><span>Sobok Sobok</span><i>✦</i><span>ShinChon</span><i>✦</i><span>BIVA</span><i>✦</i><span>Kkondae K-BBQ</span><i>✦</i><span>Bonjuk</span><i>✦</i><span>Soondol Tofu</span><i>✦</i><span>Monster Kimbap</span><i>✦</i><span>Moobongri</span><i>✦</i><span>Chai Lan</span><i>✦</i><span>Mansun Sushi</span><i>✦</i><span>KoteDaeJi</span><i>✦</i><span>Oh! Sushi</span><i>✦</i><span>Love Letter</span><i>✦</i><span>Yigah</span><i>✦</i><span>Olive Seed</span><i>✦</i>
+            <span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i><span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i>
           </div>
           <div class="chunk">
-            <span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i><span>Tofu Bean</span><i>✦</i><span>Sobok Sobok</span><i>✦</i><span>ShinChon</span><i>✦</i><span>BIVA</span><i>✦</i><span>Kkondae K-BBQ</span><i>✦</i><span>Bonjuk</span><i>✦</i><span>Soondol Tofu</span><i>✦</i><span>Monster Kimbap</span><i>✦</i><span>Moobongri</span><i>✦</i><span>Chai Lan</span><i>✦</i><span>Mansun Sushi</span><i>✦</i><span>KoteDaeJi</span><i>✦</i><span>Oh! Sushi</span><i>✦</i><span>Love Letter</span><i>✦</i><span>Yigah</span><i>✦</i><span>Olive Seed</span><i>✦</i>
+            <span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i><span>Sugar Nail</span><i>✦</i><span>Bagelier</span><i>✦</i><span>LEE GA</span><i>✦</i><span>DOMO Arcadia</span><i>✦</i><span>Umma Kitchen</span><i>✦</i><span>Oh My Crab</span><i>✦</i><span>RH BBQ</span><i>✦</i><span>Yupdduk Irvine</span><i>✦</i><span>ATO Handroll Bar</span><i>✦</i><span>JangTuh Bossam</span><i>✦</i><span>COCORI K-Food</span><i>✦</i><span>Wharo Korean BBQ</span><i>✦</i>
           </div>
         </div>
       </div>
@@ -1950,6 +1989,7 @@
           <div class="links">
             <a class="btn" href="#home">첫 화면으로 가기</a>
             <a class="btn ghost" href="#services">서비스 보기</a>
+            <a class="btn ghost" href="/blog/">블로그</a>
             <a class="btn ghost" href="#contact">문의하기</a>
           </div>
         </div>
@@ -1974,6 +2014,7 @@
               <li><a href="#process">진행 방식</a></li>
               <li><a href="#results">성과</a></li>
               <li><a href="#pricing">요금제</a></li>
+              <li><a href="#clients">클라이언트</a></li>
               <li><a href="#faq">자주 묻는 질문</a></li>
             </ul>
           </div>
@@ -2033,6 +2074,40 @@
           if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
         }, { passive: true });
         onScroll();
+
+        /* ---------- 사이트 메뉴: 모바일 ☰ 토글 ---------- */
+        var menuBtn = document.getElementById("menu-toggle");
+        function syncMenuLabel() {
+          if (!menuBtn) { return; }
+          var open = header.classList.contains("menu-open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", document.documentElement.getAttribute("lang") === "en"
+            ? (open ? "Close menu" : "Open menu")
+            : (open ? "메뉴 닫기" : "메뉴 열기"));
+        }
+        function closeMenu() { header.classList.remove("menu-open"); syncMenuLabel(); }
+        if (menuBtn) {
+          menuBtn.addEventListener("click", function () {
+            header.classList.toggle("menu-open");
+            syncMenuLabel();
+          });
+          document.querySelectorAll("nav.menu a").forEach(function (a) {
+            a.addEventListener("click", closeMenu);
+          });
+          document.addEventListener("click", function (e) {
+            if (header.classList.contains("menu-open") && !header.contains(e.target)) { closeMenu(); }
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && header.classList.contains("menu-open")) {
+              closeMenu();
+              menuBtn.focus();
+            }
+          });
+          window.addEventListener("resize", function () {
+            if (window.innerWidth > 900) { closeMenu(); }
+          });
+          syncMenuLabel();
+        }
 
         /* ---------- 스크롤 등장 ---------- */
         var revealEls = document.querySelectorAll(".reveal");
@@ -2237,6 +2312,9 @@
           "요금제": "Pricing",
           "클라이언트": "Clients",
           "자주 묻는 질문": "FAQ",
+          "서비스": "Services",
+          "블로그": "Blog (Korean)",
+          "문의": "Contact",
           "무료 상담 문의하기": "Free Consultation",
           "LA·남가주 식당·카페,": "Restaurants in LA & SoCal —",
           "인플루언서": "influencers",
@@ -2732,6 +2810,7 @@
             langBtn.textContent = lang === "en" ? "한국어" : "English";
             langBtn.setAttribute("aria-label", lang === "en" ? "한국어로 보기" : "Switch to English");
           }
+          syncMenuLabel();
           route();
         }
         if (langBtn) {

@@ -30,9 +30,15 @@ a{color:var(--brand-dark)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.02em}
 .brand img{width:34px;height:34px}
 .brand em{color:var(--brand);font-style:normal}
-.top nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--ink-soft);font-weight:600}
-.top nav a:hover{color:var(--brand)}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+.top nav a:hover,.top nav a[aria-current]{color:var(--brand)}
+.top nav a.nav-cta{background:var(--brand);color:#fff;padding:7px 14px;border-radius:999px}
+.nav-btn{display:none;margin-left:auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-btn span{display:block;width:20px;height:2px;background:var(--brand);border-radius:2px;transition:transform .2s,opacity .2s}
+.nav-open .nav-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-open .nav-btn span:nth-child(2){opacity:0}.nav-open .nav-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-btn:focus-visible,.top nav a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (max-width:900px){.nav-btn{display:flex}.top .in{position:relative}.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:6px 20px 14px}.nav-open .top nav{display:flex}.top nav a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16.5px}.top nav a.nav-cta{margin-top:10px;text-align:center;border-bottom:0;padding:12px}}
 .hero{background:var(--brand);color:#fff}
 .hero .in{max-width:760px;margin:0 auto;padding:44px 20px 36px}
 .crumb{font-size:14px;opacity:.9;margin:0 0 10px}
@@ -81,8 +87,6 @@ footer a{color:var(--ink-soft)}
 .draft-bar{background:#b3261e;color:#fff;text-align:center;font-size:14px;padding:8px 12px;font-weight:700}
 @media (max-width:640px){
  body{font-size:16.5px}
- .top nav{gap:12px;font-size:14px}
- .top nav .hide-m{display:none}
  .hero h1{font-size:25px}
  article h2{font-size:21px}
  .btn.line{margin:10px 0 0}
@@ -95,8 +99,10 @@ footer a{color:var(--ink-soft)}
 <body>
 <header class="top"><div class="in">
 <a class="brand" href="/"><img src="/assets/img/e5bf3069e9dc154c.png" alt="Storus Marketing 로고" width="34" height="34" />storus<em>.</em></a>
-<nav aria-label="블로그 메뉴"><a href="/" class="hide-m">홈</a><a href="/blog/">블로그</a><a href="/xiaohongshu/">샤오홍슈</a><a href="/#contact">무료 상담</a></nav>
+<button type="button" class="nav-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+<nav id="site-nav" aria-label="주요 메뉴"><a href="/#services">서비스</a><a href="/xiaohongshu/">샤오홍슈(Rednote)</a><a href="/#results">성과</a><a href="/#pricing">요금제</a><a href="/#clients">클라이언트</a><a href="/blog/" aria-current="page">블로그</a><a href="/#contact" class="nav-cta">문의</a><a href="/en/" lang="en">English</a></nav>
 </div></header>
+<script>(function(){var b=document.querySelector(".nav-btn"),n=document.getElementById("site-nav");if(!b||!n)return;function s(o){b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"메뉴 닫기":"메뉴 열기");document.documentElement.classList.toggle("nav-open",o);}b.addEventListener("click",function(){s(b.getAttribute("aria-expanded")!=="true");});n.addEventListener("click",function(e){if(e.target.tagName==="A")s(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false);});})();</script>
 <section class="hero"><div class="in">
 <p class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></p>
 <h1>중국 손님은 오기 전에 샤오홍슈에서 먼저 봅니다</h1>
