@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://storusmarketing.com/sitemap.xml
+
+#DaumWebMasterTool:d63133892d43f1829823ead2f1a52972b34be85707218a396454b7fe2b3a40c1:zUJ7VI/RR32PAvbFe+atBQ==
